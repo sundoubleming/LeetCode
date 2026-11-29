@@ -111,3 +111,96 @@ struct ListNode *reverseList(struct ListNode *head)
 
    return new_head;
 }
+
+/**
+ * @brief 创建一个队列
+ * @return 队列
+ */
+struct Queue *NewQueue() {
+	struct Queue *q = calloc(1, sizeof(struct Queue));
+	if (q == NULL) {
+		return NULL;
+	}
+
+	q->size = 0;
+	q->head = newListNode(0);
+	q->tail = q->head;
+	if (q->head == NULL) {
+		free(q);
+	}
+	return q;
+}
+
+/**
+ * @brief 判断一个队列是否有效
+ * @param q	队列
+ * @return 是否有效
+ */
+bool ValidQueue(struct Queue *q) {
+	return q != NULL && q->head != NULL;
+}
+
+/**
+ *	@brief 释放一个队列
+ *	@param q	要释放的队列
+ */
+void FreeQueue(struct Queue *q) {
+	if (!ValidQueue(q)) {
+		return;
+	}
+
+	for (struct ListNode *n = q->head->next; n != NULL;) {
+		struct ListNode *c = n;
+		n = n->next;
+		free(c);
+	}
+
+	free(q->head);
+	free(q);
+	return;
+}
+
+/**
+ * @brief 插入一个新节点
+ * @param q		要插入的队列
+ * @param node	要插入的节点，在压出之前，内存由q管理
+ */
+void PushIntoQueue(struct Queue *q, struct ListNode *node) {
+	if (!ValidQueue(q) || node == NULL) {
+		return;
+	}
+
+	q->tail->next = node;
+	q->tail = node;
+	return;
+}
+
+/**
+ * @brief 压出队列的第一个节点
+ * @param q		要压出的队列
+ * @return		压出的节点，调用者需要free
+ */
+struct ListNode *PopFromQueue(struct Queue *q) {
+	if (!ValidQueue(q)) {
+		return NULL;
+	}
+
+	struct ListNode *n = q->head->next;
+	q->head->next = n->next;
+	return n;
+}
+
+/**
+ * @brief 获取队列下一个被压出的节点，调用者不能free
+ * @param q		队列
+ * @return		节点
+ */
+struct ListNode *QueueTail(struct Queue *q) {
+	if (!ValidQueue(q)) {
+		return NULL;
+	}
+	return q->head->next;
+}
+
+
+

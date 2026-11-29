@@ -1,0 +1,32 @@
+[
+  {
+    "arguments": [
+      "/usr/bin/gcc",
+      "-c",
+      "-g",
+      "-I../include",
+      "-fPIC",
+      "-o",
+      "libprint.so",
+      "print.c"
+    ],
+    "directory": "/home/sunminming/code/LeetCode/common/code",
+    "file": "/home/sunminming/code/LeetCode/common/code/print.c",
+    "output": "/home/sunminming/code/LeetCode/common/code/libprint.so"
+  },
+  {
+    "arguments": [
+      "/usr/bin/gcc",
+      "-c",
+      "-g",
+      "-I../include",
+      "-fPIC",
+      "-o",
+      "liblist.so",
+      "list.c"
+    ],
+    "directory": "/home/sunminming/code/LeetCode/common/code",
+    "file": "/home/sunminming/code/LeetCode/common/code/list.c",
+    "output": "/home/sunminming/code/LeetCode/common/code/liblist.so"
+  }
+]

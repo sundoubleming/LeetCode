@@ -20,4 +20,14 @@ int split(char *buff, int *retArr, u_int32_t arrLen, char delimiter);
  * @return char**           矩阵
  */
 char **buildBoard(int m, int n);
+
+/**
+ * @brief: 分割字符串成多个字符串(最多16个)
+ * @param	input		输入的大字符串
+ * @param	len			input的长度
+ * @param	delimiter	分割符
+ * @param	size		返回的字符串数量
+ * @return	char**		字符串数组，每个字符串都有‘/0’结尾，调用者需要free
+ */
+char **splitString(char *intput, u_int32_t len, char delimiter, u_int32_t *size);
 #endif

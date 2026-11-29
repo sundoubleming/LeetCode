@@ -87,3 +87,36 @@ char **buildBoard(int m, int n)
    }*/
    return board;
 }
+
+/**
+ * @brief: 分割字符串成多个字符串
+ * @param	input		输入的大字符串
+ * @param	len			input的长度
+ * @param	delimiter	分割符
+ * @param	size		返回的字符串数量
+ * @return	char**		字符串数组，每个字符串都有‘/0’结尾，调用者需要free，但是不用free元素
+ */
+char **splitString(char *intput, u_int32_t len, char delimiter, u_int32_t *size)
+{
+	*size = 0;
+	char **ret = calloc(16, sizeof(char *));
+	if (ret == NULL) {
+		return ret;
+	}
+
+	int cnt = 0;
+	char *sub = NULL;
+	while ((sub = strsep(&intput, &delimiter)) != NULL) {
+		ret[cnt] = sub;
+		++cnt;
+	}
+
+	return ret;	
+}
+
+
+
+
+
+
+
