@@ -40,14 +40,36 @@ char* minWindow(char* s, char* t) {
 			}
 		// 这里是s[idx]已经多了
 		} else {
+			end = idx;
+			exists[s[idx]] = exists[s[idx]] + 1;
 			struct ListNode *tmp = QueueTail(idxq);
 			// 处理可以右移start的情况
-			while (tmp != NULL && tmp->val == s[start]) {
-				start
+			// 只要最新加入的元素和最开始的一样
+			/*if (tmp != NULL && s[tmp->val] == s[idx]) {
+				PopFromQueue(idxq);
+				tmp = QueueTail(idxq);
+			
+			}*/
+			while (tmp != NULL && exists[s[tmp->val]] > htable[s[tmp->val]]) {
+				PopFromQueue(idxq);
+
+				exists[s[tmp->val]] = exists[s[tmp->val]] - 1;
+				tmp = QueueTail(idxq);
+				start = tmp->val;
+				min_s = start;
+				min_e = end;
 			}
 		}
 	}
-	return NULL;
+
+	if (min_s == -1 || min_e == -1) {
+		return NULL;
+	} else if (min_e == strlen(s)) {
+		return s + min_s;
+	} else {
+		s[min_e + 1] = '\0';
+		return s + min_s;
+	}
 }
 
 int main(int argc, char **argv) {
@@ -56,5 +78,6 @@ int main(int argc, char **argv) {
 		return -1;
 	}
 
-	
+	printf("minWindow(%s, %s): \n%s\n", argv[1], argv[2], minWindow(argv[1], argv[2]));
+	return 0;
 }

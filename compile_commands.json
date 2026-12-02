@@ -1,0 +1,16 @@
+[
+  {
+    "arguments": [
+      "/usr/bin/gcc",
+      "-c",
+      "-g",
+      "-I./common/include",
+      "-o",
+      "76MinimumWindowSubstring/main.o",
+      "76MinimumWindowSubstring/main.c"
+    ],
+    "directory": "/home/sunminming/code/LeetCode",
+    "file": "/home/sunminming/code/LeetCode/76MinimumWindowSubstring/main.c",
+    "output": "/home/sunminming/code/LeetCode/76MinimumWindowSubstring/main.o"
+  }
+]
