@@ -111,6 +111,7 @@ char **splitString(char *intput, u_int32_t len, char delimiter, u_int32_t *size)
 		++cnt;
 	}
 
+	*size = cnt;
 	return ret;	
 }
 
