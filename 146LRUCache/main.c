@@ -16,7 +16,7 @@ struct HashNode {
 typedef struct {
 	int				size;
 	int				cap;
-	struct HashNode hash[3000];
+	struct HashNode hash[1000];
 	struct HashNode lruHead;
 	struct HashNode *lruTail;
 } LRUCache;
@@ -28,11 +28,8 @@ LRUCache* lRUCacheCreate(int capacity) {
 }
 
 void lRUReplaceHot(LRUCache* obj, struct HashNode* node) {
-	if (obj->lruTail == node) {
+	if (obj->lruTail == node && node->lruPre != &(obj->lruHead)) {
 		obj->lruTail = node->lruPre;
-		if (obj->lruTail == &(obj->lruHead)) {
-			obj->lruTail = NULL;
-		}
 	}
 	//	先从lru中摘掉
 	node->lruPre->lruNext = node->lruNext;
@@ -43,7 +40,9 @@ void lRUReplaceHot(LRUCache* obj, struct HashNode* node) {
 	node->lruPre = &(obj->lruHead);
 	node->lruNext = obj->lruHead.lruNext;
 
-	obj->lruHead.lruNext->lruPre = node;
+	if (node->lruNext) {
+		obj->lruHead.lruNext->lruPre = node;
+	}
 	obj->lruHead.lruNext = node;
 	return;
 }
@@ -67,7 +66,7 @@ void lRUNewHot(LRUCache* obj, struct HashNode *node) {
 }
 
 int lRUCacheGet(LRUCache* obj, int key) {
-	int hkey = key % 3000;
+	int hkey = key % 1000;
 	struct HashNode *idx = &(obj->hash[hkey]);
 	while (idx->next && idx->next->key != key) {
 		idx = idx->next;
@@ -85,7 +84,7 @@ int lRUCacheGet(LRUCache* obj, int key) {
 }
 
 void lRUCachePut(LRUCache* obj, int key, int value) {
-	int hkey = key % 3000;
+	int hkey = key % 1000;
 	struct HashNode *node = NULL;
 	struct HashNode *idx = &(obj->hash[hkey]);
 	while(idx->next && idx->next->key != key) {
@@ -126,7 +125,7 @@ void lRUCachePut(LRUCache* obj, int key, int value) {
 }
 
 void lRUCacheFree(LRUCache* obj) {
-	for (int idx = 0; idx < 3000; ++idx) {
+	for (int idx = 0; idx < 1000; ++idx) {
 		struct HashNode *tmp = obj->hash[idx].next;
 		while(tmp) {
 			struct HashNode *next = tmp->next;
