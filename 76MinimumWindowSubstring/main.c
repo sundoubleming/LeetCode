@@ -10,63 +10,58 @@ void hash(char *str, size_t len, int htable[128]) {
 }
 
 char* minWindow(char* s, char* t) {
-	int htable[128];
+	int htable[128] = {0};
 	hash(t, strlen(t), htable);
 	int exists[128];
 
 	struct Queue *idxq = NewQueue();
-	uint32_t start = -1;
-	uint32_t end = -1;
+	int32_t start = -1;
+	int32_t end = -1;
 	uint32_t remain = strlen(t);
 
-	uint32_t min_s = start;
-	uint32_t min_e = end;
+	int32_t min_s = start;
+	int32_t min_e = strlen(s) - 1;
 
 	for (int idx = 0; idx < strlen(s); ++idx) {
 		// 不在子串里
 		if (htable[s[idx]] == 0) {
 			continue;
-		} else if (htable[s[idx]] - exists[s[idx]] > 0) {
-			// 还有缺，当前需要加入
-			if (start == -1) start = idx;
-			// 右移end
-			end = idx;
+		}
+		
+		// 先加入idxq
+		if (start == -1) {
+			start = idx;
+		}
+		end = idx;
+		PushIntoQueue(idxq, newListNode(idx));		
+		
+		int val = s[idx];
+		
+		if (htable[val] > exists[val]) {
+			++exists[val];
 			--remain;
-			PushIntoQueue(idxq, newListNode(idx));
-			exists[s[idx]] = exists[s[idx]] + 1;
-			if (remain == 0) {
-				min_s = start;
-				min_e = end;
-			}
-		// 这里是s[idx]已经多了
 		} else {
-			end = idx;
-			exists[s[idx]] = exists[s[idx]] + 1;
-			struct ListNode *tmp = QueueTail(idxq);
-			// 处理可以右移start的情况
-			// 只要最新加入的元素和最开始的一样
-			/*if (tmp != NULL && s[tmp->val] == s[idx]) {
+			++exists[val];
+			struct ListNode *tail = QueueTail(idxq);
+			// 最左侧的值已经多了
+			while (tail && htable[s[tail->val]] < exists[s[tail->val]]) {
+				--exists[s[tail->val]];
+				// 右移左边界
 				PopFromQueue(idxq);
-				tmp = QueueTail(idxq);
-			
-			}*/
-			while (tmp != NULL && exists[s[tmp->val]] > htable[s[tmp->val]]) {
-				PopFromQueue(idxq);
-
-				exists[s[tmp->val]] = exists[s[tmp->val]] - 1;
-				tmp = QueueTail(idxq);
-				start = tmp->val;
-				min_s = start;
-				min_e = end;
+				tail = QueueTail(idxq);
+				start = tail->val;
 			}
 		}
-	}
 
+		if (remain == 0 && (end - start + 1) < (min_e - min_s + 1)) {
+			min_s = start;
+			min_e = end;
+		}
+
+	}
 	if (min_s == -1 || min_e == -1) {
 		return NULL;
-	} else if (min_e == strlen(s)) {
-		return s + min_s;
-	} else {
+	}  else {
 		s[min_e + 1] = '\0';
 		return s + min_s;
 	}
