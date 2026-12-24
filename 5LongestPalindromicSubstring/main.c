@@ -2,6 +2,7 @@
 #include <unistd.h>
 #include <stdlib.h>
 #include <string.h>
+#include <stdint.h>
 
 int len = 0;
 char *g_s = NULL;
@@ -39,6 +40,21 @@ char *longestPalindrome(char *s)
 
    s[max_end + 1] = '\0';
    return s + max_start;
+}
+
+uint8_t dpf(char *s, uint8_t *dp, int start, int end) {
+	dp[start][end] = (s[start] == s[end])
+}
+
+char *longestPalindrome20261224(char *s) {
+	size_t len = strlen(s);
+	uint8_t **dp = calloc(len, sizeof(uint8_t *));
+	for (int idx = 0; idx < len; ++idx) {
+		dp[idx] = calloc(len, sizeof(uint8_t));
+		dp[idx][idx] = 1;
+	}
+
+	
 }
 
 int main(int argc, char **argv)
