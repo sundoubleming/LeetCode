@@ -59,8 +59,10 @@ char* minWindow(char* s, char* t) {
 		}
 
 	}
+
+	FreeQueue(idxq);
 	if (min_s == -1 || min_e == -1) {
-		return NULL;
+		return "";
 	}  else {
 		s[min_e + 1] = '\0';
 		return s + min_s;
